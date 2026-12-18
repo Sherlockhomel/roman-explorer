@@ -1,4 +1,10 @@
 name: Sync Roman WFI and publish Pages
+run-name: >-
+  Roman WFI · ${{ github.event.schedule == '15 0 * * *' && '08:15 北京' ||
+  github.event.schedule == '15 2 * * *' && '10:15 北京' ||
+  github.event.schedule == '15 6 * * *' && '14:15 北京' ||
+  (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Sync Roman WFI snapshot') && '原站快照通知') ||
+  github.event_name }}
 
 on:
   push:
@@ -6,10 +12,13 @@ on:
     paths:
       - 'site/**'
       - 'tools/**'
+      - 'sync/request.json'
       - '.github/workflows/pages.yml'
   schedule:
-    # Beijing 08:15, 10:15, 14:15. Cron uses UTC.
-    - cron: '15 0,2,6 * * *'
+    # Separate UTC expressions so even delayed events retain their intended slot.
+    - cron: '15 0 * * *'
+    - cron: '15 2 * * *'
+    - cron: '15 6 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -41,7 +50,10 @@ jobs:
         id: mirror
         env:
           FORCE: ${{ inputs.force }}
+          TRIGGER: ${{ github.event_name }}
+          SLOT: ${{ github.event.schedule }}
         run: |
+          printf 'Event %s · cron %s · started %s\n' "$TRIGGER" "${SLOT:-n/a}" "$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
           python3 tools/test_sync.py
           args=(--ci)
           if [[ "$FORCE" == "true" ]]; then args+=(--force); fi
