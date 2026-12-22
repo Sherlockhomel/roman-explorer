@@ -1,0 +1,14 @@
+{
+  "archive": 1015256,
+  "area_deg2": 267.798819066724,
+  "at": "2026-12-22T01:59:26",
+  "day": "2026-12-22",
+  "exposures": 27803,
+  "fingerprint": "2acf33a757517b1e0367efb7c108bea68fe398f634665b5694aebb1f74fc8be9",
+  "journal_days": 7,
+  "pid": 66,
+  "polygons": 346572,
+  "revision": "39182f084f0f32c300055c80fd017a6b7d85f7d870896641fb17f42d6eeafba0",
+  "seconds": 2777225.53673,
+  "visits": 10934
+}
